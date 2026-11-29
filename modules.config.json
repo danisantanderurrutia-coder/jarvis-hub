@@ -2,7 +2,7 @@
   "hubPort": 4000,
   "modules": {
     "operator": { "name": "Jarvis Operator", "dir": "../01_jarvis_operator", "port": 3000, "health": "/api/status", "start": "node server.js" },
-    "finance":  { "name": "Jarvis Finance",  "dir": "../03_inversiones",     "port": 5180, "health": "/sentinel_feed.json", "start": "npm run dev" },
+    "finance":  { "name": "Jarvis Finance",  "dir": "../03_inversiones",     "port": 0, "health": "", "start": "", "feedOnly": true },
     "security": { "name": "Jarvis Security", "dir": "../02_seguridad_sentinel", "port": 8765, "health": "/api/tracker", "start": ".venv/bin/uvicorn sentinel.ui.server:app --port 8765" }
   }
 }
