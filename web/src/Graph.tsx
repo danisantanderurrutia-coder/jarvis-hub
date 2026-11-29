@@ -8,7 +8,7 @@ type E = { a: string; b: string; w: number }
 const AREAS: { id: AreaId; label: string; angle: number }[] = [
   { id: 'projects', label: 'Proyectos', angle: -Math.PI / 2 },
   { id: 'finance', label: 'Inversiones', angle: Math.PI / 6 },
-  { id: 'security', label: 'Seguridad', angle: (5 * Math.PI) / 6 },
+  { id: 'security', label: 'Sentinel', angle: (5 * Math.PI) / 6 },
 ]
 
 export function Graph({ onOpen }: { onOpen: (a: AreaId) => void }) {

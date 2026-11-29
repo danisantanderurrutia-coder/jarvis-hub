@@ -9,7 +9,7 @@ type View = 'command' | AreaId
 const NAV: { id: View; label: string; icon: typeof Network }[] = [
   { id: 'command', label: 'Mando', icon: Network },
   { id: 'finance', label: 'Inversiones', icon: TrendingUp },
-  { id: 'security', label: 'Seguridad', icon: ShieldCheck },
+  { id: 'security', label: 'Sentinel', icon: ShieldCheck },
   { id: 'projects', label: 'Operador', icon: Terminal },
 ]
 
@@ -31,8 +31,8 @@ export function App() {
   const alerts: { area: string; text: string; tone: 'bad' | 'warn' | 'ok' | 'off'; to: AreaId }[] = [
     feed ? { area: 'Inversiones', text: feed.verdictTitle, tone: feed.trafficLight === 'ROJO' ? 'bad' : feed.trafficLight === 'AMARILLO' ? 'warn' : 'ok', to: 'finance' }
          : { area: 'Inversiones', text: 'Sin datos de mercado', tone: 'off', to: 'finance' },
-    tracker ? { area: 'Seguridad', text: `${tracker.length} cuentas vigiladas`, tone: 'ok', to: 'security' }
-            : { area: 'Seguridad', text: 'Sentinel sin conexión', tone: 'off', to: 'security' },
+    tracker ? { area: 'Sentinel', text: `${tracker.length} cuentas vigiladas`, tone: 'ok', to: 'security' }
+            : { area: 'Sentinel', text: 'Sentinel sin conexión', tone: 'off', to: 'security' },
   ]
   const dot = { bad: 'bg-rose-400', warn: 'bg-amber-400', ok: 'bg-emerald-400', off: 'bg-slate-600' }
 
@@ -49,7 +49,7 @@ export function App() {
           ))}
         </nav>
         <div className="mt-auto space-y-1.5 text-[11px] text-slate-500">
-          {(['operator', 'finance', 'security'] as const).filter(k => status[k]).map(k => { const m: any = status[k]; const names: any = { operator: 'Operador', finance: 'Inversiones', security: 'Seguridad' }; return (
+          {(['operator', 'finance', 'security'] as const).filter(k => status[k]).map(k => { const m: any = status[k]; const names: any = { operator: 'Operador', finance: 'Inversiones', security: 'Sentinel' }; return (
             <div key={k} className="flex items-center justify-between"><span>{names[k]}</span><span className={`w-1.5 h-1.5 rounded-full ${m.online ? 'bg-emerald-400' : 'bg-slate-600'}`} /></div>
           )})}
         </div>
@@ -72,7 +72,7 @@ export function App() {
           </div>
         )}
         {view === 'finance' && <div className="p-8"><Header t="Inversiones" s="Área estratégica · gestionada por Jarvis" /><FinancePanel /></div>}
-        {view === 'security' && <div className="p-8"><Header t="Seguridad" s="Área estratégica · gestionada por Jarvis" /><SecurityPanel /></div>}
+        {view === 'security' && <div className="p-8"><Header t="Sentinel" s="DevSecOps, Auditoría Web & Huella Digital · Módulo Autónomo" /><SecurityPanel /></div>}
         {view === 'projects' && <iframe title="operator" src="http://localhost:3000" className="w-full h-full border-0" />}
       </main>
     </div>
