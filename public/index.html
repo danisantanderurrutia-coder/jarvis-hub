@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>J.A.R.V.I.S. // Command Center</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="hub.css"></head>
+<body>
+<aside>
+  <div class="logo">J.A.R.V.I.S.<small>COMMAND CENTER</small></div>
+  <nav>
+    <a data-view="command" class="active">◉ Comando</a>
+    <a data-view="operator">⚡ Operator <i id="d-operator"></i></a>
+    <a data-view="finance">📈 Finance <i id="d-finance"></i></a>
+    <a data-view="security">🛡 Security <i id="d-security"></i></a>
+  </nav>
+  <div class="clock" id="clock"></div>
+</aside>
+<main>
+  <section id="view-command" class="view active">
+    <h1>Centro de mando</h1>
+    <div class="grid">
+      <div class="card" data-go="operator"><h3>⚡ Operator</h3><div id="w-operator" class="big">…</div><p id="w-operator-sub"></p></div>
+      <div class="card" data-go="finance"><h3>📈 Finance</h3><div id="w-finance" class="big">…</div><p id="w-finance-sub"></p></div>
+      <div class="card" data-go="security"><h3>🛡 Security</h3><div id="w-security" class="big">…</div><p id="w-security-sub"></p></div>
+    </div>
+    <div class="card wide"><h3>Estado de módulos</h3><div id="status"></div></div>
+  </section>
+  <section id="view-operator" class="view"><iframe data-src="http://localhost:3000"></iframe></section>
+  <section id="view-finance" class="view"><iframe data-src="http://localhost:5180"></iframe></section>
+  <section id="view-security" class="view"><iframe data-src="http://localhost:8765"></iframe></section>
+</main>
+<script src="hub.js"></script>
+</body></html>
