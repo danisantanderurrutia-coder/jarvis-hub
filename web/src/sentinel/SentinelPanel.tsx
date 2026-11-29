@@ -15,7 +15,7 @@ import {
   RefreshCw, ExternalLink, AlertTriangle, FileText,
   Download, Trash2, Plus, Eye, Server,
   Code2, Layers, Search, Shield, Terminal, CheckCircle2,
-  Cpu, Bell,
+  Cpu, Bell, BookOpen, Volume2,
 } from 'lucide-react'
 import {
   auditWeb, scanUsername, checkPwned, generateGdprLetter,
@@ -24,8 +24,9 @@ import {
   type AuditResult, type OsintMatch, type TrackedAccount,
   type HygieneItem,
 } from './api'
+import { SourcesAndAcademyTab } from './SourcesAndAcademyTab'
 
-type SubTab = 'audit' | 'footprint' | 'hygiene' | 'optout' | 'operator'
+type SubTab = 'audit' | 'footprint' | 'hygiene' | 'optout' | 'intel' | 'operator'
 
 /* ════════════════════════════════════════════════════════════════
    HUD Badge — Transparencia de Fuentes y Estado del Motor (Requisito 4)
@@ -107,6 +108,7 @@ export function SentinelPanel() {
     { id: 'footprint', label: 'Huella Digital & OSINT', icon: Fingerprint },
     { id: 'hygiene', label: 'Higiene Digital (7 Controles)', icon: ShieldCheck },
     { id: 'optout', label: 'Opt-Out & Cartas GDPR', icon: FileText },
+    { id: 'intel', label: 'Nexus de Fuentes & Academia', icon: BookOpen, badge: 'Inteligencia' },
     { id: 'operator', label: 'Operador Autónomo (API)', icon: Terminal, badge: 'Contrato' },
   ]
 
@@ -115,7 +117,58 @@ export function SentinelPanel() {
       {/* ── 1. HUD Badge de Transparencia & Motor ── */}
       <SourceBadge online={online} onPing={checkHealth} />
 
-      {/* ── 2. Navegación de Subpestañas ── */}
+      {/* ── 2. Telemetría Táctica Estilo Jaguar Operator ── */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs">
+        <div className="p-3 rounded-xl border border-white/[0.08] bg-black/40 flex items-center gap-3">
+          <div className="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
+            <Shield className="w-4 h-4" />
+          </div>
+          <div>
+            <div className="text-[10px] text-slate-500 uppercase tracking-wider">Vectores Auditoría</div>
+            <div className="text-white font-bold flex items-center gap-1.5">
+              <span>5 ACTIVOS</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+            </div>
+          </div>
+        </div>
+
+        <div className="p-3 rounded-xl border border-white/[0.08] bg-black/40 flex items-center gap-3">
+          <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+            <Lock className="w-4 h-4" />
+          </div>
+          <div>
+            <div className="text-[10px] text-slate-500 uppercase tracking-wider">Brechas / HIBP</div>
+            <div className="text-emerald-400 font-bold flex items-center gap-1.5">
+              <span>k-ANONYMITY</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            </div>
+          </div>
+        </div>
+
+        <div className="p-3 rounded-xl border border-white/[0.08] bg-black/40 flex items-center gap-3">
+          <div className="p-2 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">
+            <Eye className="w-4 h-4" />
+          </div>
+          <div>
+            <div className="text-[10px] text-slate-500 uppercase tracking-wider">Radar OSINT</div>
+            <div className="text-indigo-300 font-bold">6 PLATAFORMAS</div>
+          </div>
+        </div>
+
+        <div className="p-3 rounded-xl border border-white/[0.08] bg-black/40 flex items-center gap-3">
+          <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400">
+            <Terminal className="w-4 h-4" />
+          </div>
+          <div>
+            <div className="text-[10px] text-slate-500 uppercase tracking-wider">Jaguar Operator</div>
+            <div className="text-amber-400 font-bold flex items-center gap-1.5">
+              <span>CRON AUTÓNOMO</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ── 3. Navegación de Subpestañas ── */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
         <div className="flex flex-wrap items-center gap-1.5">
           {tabs.map(({ id, label, icon: Icon, badge }) => (
@@ -124,14 +177,14 @@ export function SentinelPanel() {
               onClick={() => setSub(id)}
               className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium transition ${
                 sub === id
-                  ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 shadow-[0_0_15px_rgba(6,182,212,0.15)]'
+                  ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 shadow-[0_0_15px_rgba(6,182,212,0.15)] font-semibold'
                   : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
               <span>{label}</span>
               {badge && (
-                <span className="text-[10px] uppercase font-mono px-1.5 py-0.2 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                <span className="text-[9px] uppercase font-mono px-1.5 py-0.2 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-bold">
                   {badge}
                 </span>
               )}
@@ -150,11 +203,12 @@ export function SentinelPanel() {
         </a>
       </div>
 
-      {/* ── 3. Contenido de la Subpestaña Activa ── */}
+      {/* ── 4. Contenido de la Subpestaña Activa ── */}
       {sub === 'audit' && <AuditTab online={online} />}
       {sub === 'footprint' && <FootprintTab online={online} />}
       {sub === 'hygiene' && <HygieneTab online={online} />}
       {sub === 'optout' && <OptOutTab online={online} />}
+      {sub === 'intel' && <SourcesAndAcademyTab />}
       {sub === 'operator' && <OperatorContractTab />}
     </div>
   )
@@ -205,28 +259,44 @@ function AuditTab({ online }: { online: boolean | null }) {
 
   return (
     <div className="space-y-6">
-      {/* ── Formulario de Escaneo ── */}
-      <form onSubmit={runAudit} className="flex flex-col sm:flex-row gap-2">
-        <div className="relative flex-1">
-          <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500">
-            <Globe className="w-4 h-4" />
-          </span>
-          <input
-            type="text"
-            value={url}
-            onChange={(e) => setUrl(e.target.value)}
-            placeholder="https://tudominio.dev o midominio.com"
-            className="w-full pl-9 pr-4 py-2.5 bg-slate-950/80 border border-white/[0.1] rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 font-mono"
-          />
+      {/* ── Formulario de Escaneo con Presets Rápidos ── */}
+      <form onSubmit={runAudit} className="space-y-2.5">
+        <div className="flex flex-col sm:flex-row gap-2">
+          <div className="relative flex-1">
+            <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500">
+              <Globe className="w-4 h-4" />
+            </span>
+            <input
+              type="text"
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+              placeholder="https://tudominio.dev o midominio.com"
+              className="w-full pl-9 pr-4 py-2.5 bg-slate-950/80 border border-white/[0.1] rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 font-mono"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={loading}
+            className="px-5 py-2.5 bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-white font-medium rounded-xl text-xs flex items-center justify-center gap-2 transition"
+          >
+            {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Search className="w-3.5 h-3.5" />}
+            <span>{loading ? 'Auditando…' : 'Auditar Sitio Web'}</span>
+          </button>
         </div>
-        <button
-          type="submit"
-          disabled={loading}
-          className="px-5 py-2.5 bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-white font-medium rounded-xl text-xs flex items-center justify-center gap-2 transition"
-        >
-          {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Search className="w-3.5 h-3.5" />}
-          <span>{loading ? 'Auditando…' : 'Auditar Sitio Web'}</span>
-        </button>
+
+        <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+          <span className="text-slate-500 text-[10px]">Objetivos sugeridos:</span>
+          {['github.com', 'apple.com', 'tudominio.dev', 'http://inseguro.local'].map((preset) => (
+            <button
+              key={preset}
+              type="button"
+              onClick={() => setUrl(preset)}
+              className="px-2.5 py-1 rounded-lg bg-black/40 border border-white/[0.08] text-slate-300 hover:text-cyan-300 hover:border-cyan-500/30 transition text-[10px]"
+            >
+              {preset}
+            </button>
+          ))}
+        </div>
       </form>
 
       {/* ── Tarjetas de Estado & Puntuación ── */}
@@ -1236,6 +1306,41 @@ function OperatorContractTab() {
               Comprobación periódica de credenciales corporativas mediante k-Anonymity sin exponer claves.
             </p>
           </div>
+        </div>
+
+        {/* ── Simulador Interactivo de Voz Jaguar Operator ── */}
+        <div className="p-4 rounded-xl border border-white/[0.08] bg-black/40 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
+              <Volume2 className="w-4 h-4" />
+            </div>
+            <div>
+              <div className="text-xs font-bold text-white flex items-center gap-1.5">
+                <span>Simulador de Interrupción por Voz (Jaguar Neural TTS)</span>
+                <span className="px-1.5 py-0.2 rounded text-[9px] bg-emerald-500/20 text-emerald-400 font-mono font-bold">EDGE-TTS</span>
+              </div>
+              <p className="text-[11px] text-slate-400 mt-0.5">
+                Prueba cómo el Operador Autónomo Jaguar emite una alerta por voz en tiempo real al detectar un certificado próximo a caducar.
+              </p>
+            </div>
+          </div>
+
+          <button
+            onClick={() => {
+              if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance('Atención Daniel: el certificado TLS de tu proyecto expira en doce días. El Operador Sentinel ha generado los parches de renovación correspondientes.');
+                utterance.lang = 'es-ES';
+                utterance.rate = 1.05;
+                window.speechSynthesis.speak(utterance);
+              } else {
+                alert('Síntesis de voz no soportada en este navegador.');
+              }
+            }}
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold shadow-[0_0_15px_rgba(6,182,212,0.25)] transition"
+          >
+            <Volume2 className="w-3.5 h-3.5" />
+            <span>Reproducir Alerta Táctica</span>
+          </button>
         </div>
 
         {/* ── Endpoints Disponibles ── */}
