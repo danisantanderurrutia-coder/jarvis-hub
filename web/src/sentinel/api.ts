@@ -137,7 +137,95 @@ export const toggleHygiene = (id: string) =>
 /* ── 5. Learning Hub ─────────────────────────── */
 export const getLearningHub = () => get<any[]>('/api/learning-hub');
 
-/* ── 6. Backend health probe ─────────────────── */
+/* ── 6. Web Fleet & Quality Auditor (Documents + GitHub) ── */
+export interface FleetProject {
+  id: string;
+  name: string;
+  folder_name?: string;
+  local_path: string;
+  rel_documents_path: string;
+  entry_html?: string | null;
+  stack: string;
+  repo_name?: string | null;
+  repo_url: string;
+  pages_url: string;
+  description: string;
+  has_local: boolean;
+  has_github: boolean;
+  has_ci_workflow?: boolean;
+  baseline?: WebQualityReport;
+}
+
+export interface QualityCheck {
+  pillar: 'security' | 'seo' | 'a11y' | 'performance' | 'deploy';
+  status: 'pass' | 'warn' | 'fail';
+  title: string;
+  detail: string;
+}
+
+export interface QualityRecommendation {
+  pillar: string;
+  title: string;
+  snippet: string;
+}
+
+export interface WebQualityReport {
+  project_name: string;
+  local_path: string;
+  live_url: string;
+  html_analyzed: string;
+  is_live_online: boolean;
+  live_status_code: number;
+  response_ms: number;
+  overall_score: number;
+  grade: string;
+  verdict: string;
+  pillars: {
+    security: number;
+    seo: number;
+    accessibility: number;
+    performance: number;
+    deploy: number;
+  };
+  meta_snapshot: {
+    title: string;
+    description: string;
+    lang: string;
+    has_og: boolean;
+    has_favicon: boolean;
+    img_total: number;
+    img_missing_alt: number;
+    large_assets_count: number;
+    secrets_count: number;
+  };
+  checks: QualityCheck[];
+  recommendations: QualityRecommendation[];
+}
+
+export const getWebFleet = (githubOwner = '') =>
+  get<{ owner: string; documents_root: string; count: number; projects: FleetProject[] }>(
+    githubOwner ? `/api/fleet?github_owner=${encodeURIComponent(githubOwner)}` : '/api/fleet'
+  );
+
+export const getSavedFleetEvaluations = () =>
+  get<{
+    saved_at: string | null;
+    count: number;
+    projects: FleetProject[];
+    reports: Record<string, WebQualityReport>;
+  }>('/api/fleet/saved');
+
+export const auditFleetProject = (payload: {
+  project_id?: string;
+  local_path?: string;
+  live_url?: string;
+  project_name?: string;
+}) => post<WebQualityReport>('/api/fleet/audit', payload);
+
+export const auditAllFleet = (limit = 30) =>
+  post<{ audited_count: number; average_score: number; reports: WebQualityReport[] }>('/api/fleet/audit-all', { limit });
+
+/* ── 7. Backend health probe ─────────────────── */
 export const probeBackend = async (): Promise<boolean> => {
   try {
     const r = await fetch(`${BASE}/api/tracker`, { signal: AbortSignal.timeout(2000) });

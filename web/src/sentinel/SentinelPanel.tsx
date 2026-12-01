@@ -15,7 +15,7 @@ import {
   RefreshCw, ExternalLink, AlertTriangle, FileText,
   Download, Trash2, Plus, Eye, Server,
   Code2, Layers, Search, Shield, Terminal, CheckCircle2,
-  Cpu, Bell, BookOpen, Volume2,
+  Cpu, Bell, BookOpen, Volume2, FolderGit2,
 } from 'lucide-react'
 import {
   auditWeb, scanUsername, checkPwned, generateGdprLetter,
@@ -25,8 +25,9 @@ import {
   type HygieneItem,
 } from './api'
 import { SourcesAndAcademyTab } from './SourcesAndAcademyTab'
+import { WebFleetAuditorTab } from './WebFleetAuditorTab'
 
-type SubTab = 'audit' | 'footprint' | 'hygiene' | 'optout' | 'intel' | 'operator'
+type SubTab = 'fleet' | 'audit' | 'footprint' | 'hygiene' | 'optout' | 'intel' | 'operator'
 
 /* ════════════════════════════════════════════════════════════════
    HUD Badge — Transparencia de Fuentes y Estado del Motor (Requisito 4)
@@ -90,7 +91,7 @@ function SourceBadge({ online, onPing }: { online: boolean | null; onPing: () =>
    SentinelPanel (Componente Principal)
    ════════════════════════════════════════════════════════════════ */
 export function SentinelPanel() {
-  const [sub, setSub] = useState<SubTab>('audit')
+  const [sub, setSub] = useState<SubTab>('fleet')
   const [online, setOnline] = useState<boolean | null>(null)
 
   const checkHealth = useCallback(() => {
@@ -104,7 +105,8 @@ export function SentinelPanel() {
   }, [checkHealth])
 
   const tabs: { id: SubTab; label: string; icon: typeof Globe; badge?: string }[] = [
-    { id: 'audit', label: 'Auditor Web & Parches', icon: Globe },
+    { id: 'fleet', label: 'Mis Webs (Documentos & GitHub)', icon: FolderGit2, badge: 'Calidad Web' },
+    { id: 'audit', label: 'Auditor URL Libre & Parches', icon: Globe },
     { id: 'footprint', label: 'Huella Digital & OSINT', icon: Fingerprint },
     { id: 'hygiene', label: 'Higiene Digital (7 Controles)', icon: ShieldCheck },
     { id: 'optout', label: 'Opt-Out & Cartas GDPR', icon: FileText },
@@ -204,6 +206,7 @@ export function SentinelPanel() {
       </div>
 
       {/* ── 4. Contenido de la Subpestaña Activa ── */}
+      {sub === 'fleet' && <WebFleetAuditorTab online={online} />}
       {sub === 'audit' && <AuditTab online={online} />}
       {sub === 'footprint' && <FootprintTab online={online} />}
       {sub === 'hygiene' && <HygieneTab online={online} />}
